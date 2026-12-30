@@ -1,0 +1,404 @@
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast), background-color var(--transition-fast);
+  animation: slideUp 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.itemCompleted {
+  background: var(--bg-subtle);
+  opacity: 0.82;
+}
+
+.itemOverdue {
+  border-left: 3px solid var(--danger);
+}
+
+.checkbox {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.checkbox:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.checkboxChecked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checkboxChecked:hover {
+  background: var(--success);
+  border-color: var(--success);
+  filter: brightness(0.95);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 0.96875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color var(--transition-fast);
+}
+
+.titleCompleted {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--text-muted);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+/* Status Badge */
+.statusActive {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+
+.statusCompleted {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.statusOverdue {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+/* Priority Badges */
+.priorityHigh {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.priorityMedium {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+.priorityLow {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.priorityDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Category Badges */
+.categoryWork {
+  background: var(--cat-work-bg);
+  border-color: color-mix(in srgb, var(--cat-work-text) 20%, transparent);
+  color: var(--cat-work-text);
+}
+
+.categoryPersonal {
+  background: var(--cat-personal-bg);
+  border-color: color-mix(in srgb, var(--cat-personal-text) 20%, transparent);
+  color: var(--cat-personal-text);
+}
+
+.categoryStudy {
+  background: var(--cat-study-bg);
+  border-color: color-mix(in srgb, var(--cat-study-text) 20%, transparent);
+  color: var(--cat-study-text);
+}
+
+.categoryOther {
+  background: var(--cat-other-bg);
+  border-color: color-mix(in srgb, var(--cat-other-text) 20%, transparent);
+  color: var(--cat-other-text);
+}
+
+/* Due date badge */
+.dueDate {
+  background: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.dueDateEmpty {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dueDateToday {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary-text) 24%, transparent);
+  color: var(--primary-text);
+}
+
+.dueDateOverdue {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.iconButton {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.iconButton:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.deleteButton:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* Inline Edit Mode */
+.editForm {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.editInputError {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+.editMetaRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.editDateGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.editDateGroup .editSelect {
+  width: 100%;
+  padding-right: 30px;
+}
+
+.clearDateBtn {
+  position: absolute;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.clearDateBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.editSelect {
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+}
+
+.editFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.editError {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.editButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.saveButton,
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.saveButton {
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.saveButton:hover {
+  background: var(--primary-hover);
+}
+
+.cancelButton {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.cancelButton:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .metaRow {
+    gap: 6px;
+  }
+
+  .badge {
+    height: 23px;
+    padding: 0 8px;
+    font-size: 0.71875rem;
+  }
+
+  .editMetaRow {
+    grid-template-columns: 1fr;
+  }
+
+  .titleRow {
+    gap: 8px;
+  }
+
+  .iconButton {
+    width: 32px;
+    height: 32px;
+  }
+}
